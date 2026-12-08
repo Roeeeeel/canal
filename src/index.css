@@ -1,0 +1,7 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-slate-100 text-slate-800 antialiased}
+@keyframes shake{0%,100%{transform:translateY(0)}25%{transform:translateY(-7px)}75%{transform:translateY(7px)}}
+.shake{animation:shake .35s linear infinite}
+@keyframes drop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(60px)}}
+.drop{animation:drop 1s ease-in infinite}
+@media (prefers-reduced-motion:reduce){.shake,.drop{animation:none}}
