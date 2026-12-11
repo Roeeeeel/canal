@@ -12,6 +12,6 @@ export default function MqttDialog({onClose}){
  <label className="block text-sm">Username<input className={inp} value={f.username} onChange={up('username')}/></label>
  <label className="block text-sm">Password<input type="password" className={inp} value={f.password} onChange={up('password')}/></label>
  <label className="block text-sm">Topic prefix<input className={inp} value={f.base} onChange={up('base')}/></label>
- <p className="text-xs text-slate-500">Use a subscribe-only credential here. Details are kept for this browser tab only (session storage), not in the site code.</p>
+ <p className="text-xs text-slate-500">Use wss:// for cloud brokers (ws:// works only for localhost). Use a subscribe-only credential if the broker has logins. Details are kept for this browser tab only (session storage), not in the site code.</p>
  <div className="flex justify-end gap-2"><button onClick={onClose} className="rounded-lg bg-slate-200 px-3 py-1.5 text-sm">Cancel</button>
- <button disabled={!f.url.startsWith('wss://')} onClick={go} className="rounded-lg bg-canal-green px-3 py-1.5 text-sm font-medium text-white disabled:bg-slate-300">Connect</button></div></div></div>}
+ <button disabled={!/^(wss:\/\/|ws:\/\/(localhost|127\.0\.0\.1))/.test(f.url)} onClick={go} className="rounded-lg bg-canal-green px-3 py-1.5 text-sm font-medium text-white disabled:bg-slate-300">Connect</button></div></div></div>}

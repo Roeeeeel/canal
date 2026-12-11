@@ -12,7 +12,11 @@ const unsigned long SAMPLE_MS = 500, PUBLISH_MS = 2000;
 const char* T_TEL = "canal/001/telemetry";
 const char* T_STATUS = "canal/001/status";
 
+#if MQTT_USE_TLS
 WiFiClientSecure net;
+#else
+WiFiClient net;   // plain TCP for a local broker
+#endif
 PubSubClient mqtt(net);
 unsigned long lastSample = 0, lastPub = 0, lastTry = 0;
 
@@ -21,7 +25,9 @@ void setup() {
   pinMode(TRIG_PIN, OUTPUT); pinMode(ECHO_PIN, INPUT);
   pinMode(UPPER_PIN, INPUT_PULLUP); pinMode(LOWER_PIN, INPUT_PULLUP);
   WiFi.mode(WIFI_STA); WiFi.setAutoReconnect(true); WiFi.begin(WIFI_SSID, WIFI_PASS);
+#if MQTT_USE_TLS
   net.setInsecure();                      // TEST ONLY: skips certificate check. Use the broker's root CA for real use.
+#endif
   mqtt.setServer(MQTT_HOST, MQTT_PORT);
   mqtt.setBufferSize(256);
 }
@@ -30,7 +36,7 @@ void ensureMqtt() {
   if (WiFi.status() != WL_CONNECTED || mqtt.connected() || millis() - lastTry < 5000) return;
   lastTry = millis();
   String id = "canal-esp32-" + String((uint32_t)ESP.getEfuseMac(), HEX);
-  if (mqtt.connect(id.c_str(), MQTT_USER, MQTT_PASS, T_STATUS, 1, true, "{\"online\":false}"))
+  if (mqtt.connect(id.c_str(), MQTT_USER[0] ? MQTT_USER : NULL, MQTT_USER[0] ? MQTT_PASS : NULL, T_STATUS, 1, true, "{\"online\":false}"))
     mqtt.publish(T_STATUS, "{\"online\":true}", true);   // retained; broker sends the offline message if we vanish
 }
 
