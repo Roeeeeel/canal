@@ -1,10 +1,51 @@
-// Stage 1: reads mockData.js. Stage 2: swap bodies for fetch()/WebSocket calls; return shapes stay the same.
-import * as M from './mockData.js'
-const ok=v=>Promise.resolve(structuredClone(v))
-export const getSnapshot=()=>ok({...M.SNAPSHOT,latest:M.SERIES.at(-1),prev:M.SERIES.at(-2),cycles:M.CYCLES,events:M.EVENTS.slice().reverse()})
-export const getSeries=(days=1)=>ok(M.SERIES.slice(-days*48))
-export const getAlerts=()=>ok(M.ALERTS.slice().sort((a,b)=>b.ts-a.ts))
-export const getEvents=()=>ok(M.EVENTS.slice().reverse())
-export const getCycles=()=>ok(M.CYCLES)
-export const getDevices=()=>ok(M.DEVICES)
-export const getStates=()=>ok({states:M.STATES,sequence:M.SEQUENCE})
+// Stage 1: reads mockData.js. Stage 2: swap bodies for fetch()/WebSocket calls.
+import * as mock from './mockData.js'
+
+export class DataService {
+  resolve(value) {
+    return Promise.resolve(structuredClone(value))
+  }
+
+  getSnapshot() {
+    return this.resolve({
+      ...mock.SNAPSHOT,
+      latest: mock.SERIES.at(-1),
+      prev: mock.SERIES.at(-2),
+      cycles: mock.CYCLES,
+      events: mock.EVENTS.slice().reverse()
+    })
+  }
+
+  getSeries(days = 1) {
+    return this.resolve(mock.SERIES.slice(-days * 48))
+  }
+
+  getAlerts() {
+    return this.resolve(mock.ALERTS.slice().sort((a, b) => b.ts - a.ts))
+  }
+
+  getEvents() {
+    return this.resolve(mock.EVENTS.slice().reverse())
+  }
+
+  getCycles() {
+    return this.resolve(mock.CYCLES)
+  }
+
+  getDevices() {
+    return this.resolve(mock.DEVICES)
+  }
+
+  getStates() {
+    return this.resolve({states: mock.STATES, sequence: mock.SEQUENCE})
+  }
+}
+
+export const dataService = new DataService()
+export const getSnapshot = () => dataService.getSnapshot()
+export const getSeries = days => dataService.getSeries(days)
+export const getAlerts = () => dataService.getAlerts()
+export const getEvents = () => dataService.getEvents()
+export const getCycles = () => dataService.getCycles()
+export const getDevices = () => dataService.getDevices()
+export const getStates = () => dataService.getStates()
