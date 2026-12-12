@@ -1,10 +1,11 @@
 import {useEffect,useState} from 'react'
-import {Menu,Usb,Wifi} from 'lucide-react'
+import {Menu,Usb,Wifi,Moon,Sun} from 'lucide-react'
+import {useTheme,toggleTheme} from '../services/theme.js'
 import StatusBadge from './StatusBadge.jsx'
 import MqttDialog from './MqttDialog.jsx'
 import {useLive,connect,disconnect,supported} from '../services/serialService.js'
 import {disconnectMqtt} from '../services/mqttService.js'
-export default function Header({onMenu}){const[now,setNow]=useState(new Date()),[dlg,setDlg]=useState(false),L=useLive()
+export default function Header({onMenu}){const[now,setNow]=useState(new Date()),[dlg,setDlg]=useState(false),L=useLive(),th=useTheme()
  useEffect(()=>{const i=setInterval(()=>setNow(new Date()),1000);return()=>clearInterval(i)},[])
  const btn='flex items-center gap-1.5 rounded-lg px-3 py-1 text-sm font-medium text-white disabled:bg-slate-300 '
  const src=[L.usb&&'USB',L.mqtt&&'MQTT'].filter(Boolean).join(' + ')
@@ -19,5 +20,5 @@ export default function Header({onMenu}){const[now,setNow]=useState(new Date()),
  <button onClick={L.usb?disconnect:connect} disabled={!supported()} className={btn+'bg-canal-green'}><Usb size={15}/>{L.usb?'Disconnect USB':'Connect USB'}</button>
  {!supported()&&<span className="text-xs text-red-600">USB needs Chrome/Edge</span>}
  {(L.usbError||L.mqttError)&&<span className="text-xs text-red-600">{L.usbError||`MQTT: ${L.mqttError}`}</span>}
- <span className="text-sm tabular-nums text-slate-600">{now.toLocaleString()}</span></div>
+ <button onClick={toggleTheme} aria-label="Toggle dark mode" className="rounded-lg border border-slate-300 p-1.5 text-slate-600">{th==='dark'?<Sun size={16}/>:<Moon size={16}/>}</button><span className="text-sm tabular-nums text-slate-600">{now.toLocaleString()}</span></div>
  {dlg&&<MqttDialog onClose={()=>setDlg(false)}/>}</header>}

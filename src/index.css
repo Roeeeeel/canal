@@ -5,3 +5,12 @@ body{@apply bg-slate-100 text-slate-800 antialiased}
 @keyframes drop{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(60px)}}
 .drop{animation:drop 1s ease-in infinite}
 @media (prefers-reduced-motion:reduce){.shake,.drop{animation:none}}
+/* Dark mode: remaps the light utility classes used across the site */
+.dark body{background:#07111f;color:#e2e8f0}
+.dark .bg-white{background-color:#0d2036}.dark .bg-slate-50{background-color:#0a1a2c}.dark .bg-slate-100{background-color:#07111f}
+.dark .bg-slate-200{background-color:#1d3350;color:#e2e8f0}.dark .bg-teal-50{background-color:#0b3b3d}.dark .bg-amber-50{background-color:#3a2a0a}.dark .text-amber-900{color:#fde68a}
+.dark .border-slate-200,.dark .border-slate-300{border-color:#1f3a5a}.dark .divide-slate-100>*+*{border-color:#1f3a5a}
+.dark .text-navy-800,.dark .text-slate-800{color:#e2e8f0}.dark .text-slate-600,.dark .text-slate-500{color:#9fb1c7}.dark .text-slate-400{color:#7f93ab}
+.dark input,.dark select{background-color:#0a1a2c;color:#e2e8f0}
+.dark .recharts-cartesian-axis-tick-value{fill:#9fb1c7}.dark .recharts-cartesian-grid line{stroke:#1f3a5a}
+.dark .recharts-default-tooltip{background:#0d2036!important;border-color:#1f3a5a!important}
