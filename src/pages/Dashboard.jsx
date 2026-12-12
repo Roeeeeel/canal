@@ -1,12 +1,12 @@
-import {LOAD_MAX,LOAD_WARN} from '../services/config.js';import {Droplets,Weight,BatteryMedium,Zap} from 'lucide-react'
+import {useSettings} from '../services/settings.js';import {Droplets,Weight,BatteryMedium,Zap} from 'lucide-react'
 import {useLive} from '../services/serialService.js';import {useData} from '../services/useData.js';import {getSnapshot} from '../services/dataService.js'
 import SensorCard from '../components/SensorCard.jsx';import StatusBadge,{Card,Gate,Sim,when} from '../components/StatusBadge.jsx'
-export default function Dashboard(){const r=useData(getSnapshot),L=useLive(),lv=L.connected&&L.last&&L.last.water!=null?L.last:null,lw=L.connected&&L.last&&L.last.weight!=null?L.last:null
+export default function Dashboard(){const r=useData(getSnapshot),L=useLive(),S=useSettings(),lv=L.connected&&L.last&&L.last.water!=null?L.last:null,lw=L.connected&&L.last&&L.last.weight!=null?L.last:null
  return <Gate r={r}>{s=>{const l=s.latest,p=s.prev,c=s.cycles,dw=lw?lw.weight:l.weight
  return <><div className="flex items-center gap-2"><h2 className="text-xl font-semibold">Overview</h2><Sim/></div>
  <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
- <SensorCard name={lv?'Water level (LIVE)':'Water level'} value={lv?lv.water:l.water} unit="cm" icon={Droplets} delta={lv?undefined:l.water-p.water} tone={(lv?lv.water:l.water)>18?'warn':'ok'} label={lv?'Live ultrasonic':(l.water>18?'High':'Normal')}/>
- <SensorCard name={lw?'Debris weight (LIVE)':'Debris weight'} value={dw.toFixed(2)} unit={'/ '+LOAD_MAX+' kg'} icon={Weight} delta={lw?undefined:l.weight-p.weight} tone={dw>LOAD_MAX?'crit':dw>=LOAD_WARN?'warn':'ok'} label={dw>LOAD_MAX?'Overload':dw>=LOAD_WARN?'Near capacity':lw?'Live load cell':'Normal'}/>
+ <SensorCard name={lv?'Water level (LIVE)':'Water level'} value={lv?lv.water:l.water} unit="cm" icon={Droplets} delta={lv?undefined:l.water-p.water} tone={(lv?lv.water:l.water)>S.waterHigh?'warn':'ok'} label={lv?'Live ultrasonic':(l.water>S.waterHigh?'High':'Normal')}/>
+ <SensorCard name={lw?'Debris weight (LIVE)':'Debris weight'} value={dw.toFixed(2)} unit={'/ '+S.weightMax+' kg'} icon={Weight} delta={lw?undefined:l.weight-p.weight} tone={dw>S.weightMax?'crit':dw>=S.weightWarn?'warn':'ok'} label={dw>S.weightMax?'Overload':dw>=S.weightWarn?'Near capacity':lw?'Live load cell':'Normal'}/>
  <SensorCard name="Battery" value={l.battery} unit="%" icon={BatteryMedium} delta={l.battery-p.battery} tone={l.battery<30?'warn':'ok'} label={l.battery<30?'Low':'Normal'}/>
  <SensorCard name="Motor current" value={l.current} unit="A" icon={Zap} delta={l.current-p.current} tone={l.current>1.5?'warn':'ok'} label={l.current>1.5?'Elevated':'Normal'}/></div>
  <div className="grid gap-4 lg:grid-cols-3">
