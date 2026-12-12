@@ -21,7 +21,7 @@ export const SNAPSHOT={device:DEVICE_ID,mode:'Automatic (simulated)',mechState:'
 export const CYCLES={total:128,success:121,failed:7,avgSeconds:94}
 export const ALERTS=[
 ['High Water Level','warning','active','Water level above the demo threshold of 18 cm.',20],
-['Heavy Debris Load','warning','active','Simulated debris weight approaching the collector limit.',55],
+['Heavy Debris Load','warning','active','Simulated debris weight above 80% of the 5 kg load-cell capacity.',55],
 ['Low Battery','warning','resolved','Battery dropped below 30% overnight, recovered after solar charging.',600],
 ['Motor Overcurrent','critical','active','Actuator current spike above the demo limit during lifting.',130],
 ['Lifting Timeout','critical','resolved','Lift did not reach the upper limit within the demo time window.',1500],
@@ -37,7 +37,7 @@ export const DEVICES=[
 ['Sensors','Water-flow detection sensor','Detects water flow into the inlet.','Simulated','Triggers active monitoring.'],
 ['Sensors','Ultrasonic water-level sensor','Measures water level.','Simulated','Provides the water-level reading.'],
 ['Sensors','Debris detection sensor','Detects accumulated debris.','Simulated','Signals when a lifting cycle may be needed.'],
-['Sensors','Load cell (if included)','Measures debris weight.','Planned','Optional debris-weight reading.'],
+['Sensors','Load cell (5 kg capacity)','Measures debris weight in the collector.','Available','Provides the debris-weight reading; warning near 80% of capacity, overload above 5 kg.'],
 ['Sensors','Upper / lower limit switches','Detect end positions of the collector.','Simulated','Confirm travel limits for safe movement.'],
 ['Sensors','Motor-current sensor','Measures actuator current.','Simulated','Supports overcurrent detection.'],
 ['Sensors','Battery monitoring','Reports battery level.','Simulated','Shows power availability.'],
