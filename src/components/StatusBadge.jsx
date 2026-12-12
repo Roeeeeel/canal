@@ -7,3 +7,4 @@ export function Sim(){const L=useLive();return L.connected?<span title="Simulate
 export function Gate({r,children}){if(r.error)return <p className="rounded-lg bg-red-50 p-4 text-red-700">Could not load data. Reload the page to try again.</p>
  if(!r.data)return <p className="p-4 text-slate-500">Loading simulated data…</p>;return children(r.data)}
 export const when=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
+export const DemoTag=()=><span title="Simulated data" className="rounded bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800">DEMO DATA</span>

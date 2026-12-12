@@ -3,3 +3,6 @@ dist
 .vercel
 .vs
 secrets.h
+bridge/.env
+bridge/node_modules
+.env.local
